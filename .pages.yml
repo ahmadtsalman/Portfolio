@@ -1,11 +1,12 @@
+
 # Pages CMS setup: lets you edit the site's text and images in forms at https://app.pagescms.org
 # Every Save is a commit to GitHub, which redeploys the site automatically.
 # Uploaded images and files go into public/ (that folder is the root of the website).
-
+ 
 media:
   input: public
   output: /
-
+ 
 content:
   # ---------------------------------------------------------------------------
   # Home, About, Contact, Resume  (src/content/site.json)
@@ -136,7 +137,7 @@ content:
                       - name: value
                         label: Value
                         type: text
-
+ 
   # ---------------------------------------------------------------------------
   # Projects, section headings, colors  (src/content/portfolio.json)
   # ---------------------------------------------------------------------------
@@ -204,13 +205,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
           - name: sk
             label: Sketches
@@ -228,13 +229,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
           - name: ide
             label: Prototypes and documentation
@@ -252,13 +253,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
           - name: cad
             label: CAD models
@@ -276,13 +277,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
           - name: tech
             label: Technical drawings
@@ -300,13 +301,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
           - name: fin
             label: Final project
@@ -324,13 +325,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
           - name: vid
             label: Video (mp4)
@@ -369,13 +370,13 @@ content:
                 type: select
                 options:
                   values:
-                    - name: default
+                    - value: default
                       label: Default
-                    - name: large
+                    - value: large
                       label: Large (1 per row)
-                    - name: medium
+                    - value: medium
                       label: Medium (2 per row)
-                    - name: small
+                    - value: small
                       label: Small (3 per row)
       - name: sectionTitles
         label: Section headings (apply to every project)
@@ -408,15 +409,4 @@ content:
           - name: docs
             label: Documents
             type: string
-      - name: palette
-        label: Site colors (hex)
-        type: object
-        fields:
-          - name: Bat Wing
-            type: string
-          - name: Espresso Martini
-            type: string
-          - name: Cane Sugar
-            type: string
-          - name: Secret Passage
-            type: string
+ 
