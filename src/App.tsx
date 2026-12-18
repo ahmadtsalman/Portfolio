@@ -407,7 +407,7 @@ function SheetBody({ project }: { project: Project }) {
               </div>
             )}
             {section.embed && (
-              <iframe className="embed" src={embedSrc(section.embed, project)} title={section.title} loading="lazy" />
+              <iframe className="embed" src={embedSrc(section.embed, project)} title={section.title} loading="lazy" allow="bluetooth; fullscreen" />
             )}
             {section.video && (
               <video className="video" src={src(section.video)} controls playsInline preload="metadata" />

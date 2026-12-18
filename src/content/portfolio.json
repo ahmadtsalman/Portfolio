@@ -22,6 +22,24 @@
       ],
       "extra": [
         {
+          "title": "KeyShot renderings",
+          "size": "medium",
+          "images": [
+            "/case-studies/common-space-coaster/render-1.jpg",
+            "/case-studies/common-space-coaster/render-2.jpg",
+            "/case-studies/common-space-coaster/render-3.jpg",
+            "/case-studies/common-space-coaster/render-5.jpg",
+            "/case-studies/common-space-coaster/render-4.jpg",
+            "/case-studies/common-space-coaster/render-6.jpg"
+          ],
+          "text": "<b>Three-quarter view:</b> the lid floats over a clear band of light.<br><b>Eye level:</b> the band wraps the full 360°, so it reads from any seat.<br><b>From above:</b> nothing on the lid but one white tap target, raised so you can find it by feel.",
+          "captions": [],
+          "quotes": [],
+          "layout": "stack",
+          "bg": "",
+          "fg": ""
+        },
+        {
           "title": "Team research and VOA",
           "size": "large",
           "images": [
@@ -280,22 +298,16 @@
           "fg": ""
         },
         {
-          "title": "KeyShot renderings",
-          "size": "medium",
-          "images": [
-            "/case-studies/common-space-coaster/render-1.jpg",
-            "/case-studies/common-space-coaster/render-2.jpg",
-            "/case-studies/common-space-coaster/render-3.jpg",
-            "/case-studies/common-space-coaster/render-5.jpg",
-            "/case-studies/common-space-coaster/render-4.jpg",
-            "/case-studies/common-space-coaster/render-6.jpg"
-          ],
-          "text": "<b>Three-quarter view:</b> the lid floats over a clear band of light.<br><b>Eye level:</b> the band wraps the full 360°, so it reads from any seat.<br><b>From above:</b> nothing on the lid but one white tap target, raised so you can find it by feel.",
+          "title": "Coaster UI",
+          "embed": "/case-studies/common-space-coaster/coaster-ui.html",
+          "size": "default",
+          "images": [],
           "captions": [],
           "quotes": [],
           "layout": "stack",
           "bg": "",
-          "fg": ""
+          "fg": "",
+          "text": "<b>Controller app:</b> Booking and Reception views that drive the coaster over Bluetooth, with a simulate-time mode that plays a full day in minutes<br><br>The controller app runs these patterns from the same code as the coaster firmware. A simulated time mode plays a whole library day in minutes, which we used in testing and demos. The front desk's reception view shows every table, plus each coaster's battery, from the same status."
         },
         {
           "title": "Final prototype",
