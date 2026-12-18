@@ -22,7 +22,7 @@ export type Project = {
   fin: Block;
   vid?: string;
   documents?: { title: string; file: string }[];
-  extra?: { title: string; text?: string | null; images?: string[]; size?: PictureSize }[];
+  extra?: { title: string; text?: string | null; images?: string[]; size?: PictureSize; video?: string; embed?: string }[];
   titles?: Partial<Record<string, string>>;
   secs?: { title: string; text?: string | null; images?: string[]; size?: PictureSize }[];
 };
@@ -33,6 +33,7 @@ export type Section = {
   images?: string[];
   chips?: string[];
   video?: string;
+  embed?: string;
   documents?: { title: string; file: string }[];
   twoAcross?: boolean;
   oneAcross?: boolean;
@@ -125,8 +126,8 @@ export function sectionsOf(p: Project): Section[] {
   if (p.brief) out.push({ title: T("brief"), text: p.brief });
   if (p.tools?.length) out.push({ title: T("tools"), chips: p.tools });
   p.extra?.forEach((e) => {
-    if (e && (e.text || e.images?.length))
-      out.push({ title: e.title, text: e.text, images: e.images ?? [], size: e.size });
+    if (e && (e.text || e.images?.length || e.video || e.embed))
+      out.push({ title: e.title, text: e.text, images: e.images ?? [], size: e.size, video: e.video || undefined, embed: e.embed || undefined });
   });
   const blocks: [string, Block | undefined][] = [
     ["sk", p.sk],

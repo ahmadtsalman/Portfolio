@@ -213,6 +213,12 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: video
+                label: Video (mp4)
+                type: file
+              - name: embed
+                label: Embedded page (path to an .html file in public/)
+                type: string
           - name: sk
             label: Sketches
             type: object
