@@ -1120,9 +1120,9 @@
     "docs": "Documents"
   },
   "palette": {
-    "Bat Wing": "#7E7B63",
-    "Espresso Martini": "#86440B",
-    "Cane Sugar": "#E8B985",
-    "Secret Passage": "#302910"
+    "bat_wing": "#7E7B63",
+    "espresso_martini": "#86440B",
+    "cane_sugar": "#E8B985",
+    "secret_passage": "#302910"
   }
 }

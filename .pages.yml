@@ -474,16 +474,16 @@ content:
         label: Site colors (hex)
         type: object
         fields:
-          - name: Bat Wing
+          - name: bat_wing
             label: Bat Wing (olive)
             type: string
-          - name: Espresso Martini
+          - name: espresso_martini
             label: Espresso Martini (brown)
             type: string
-          - name: Cane Sugar
+          - name: cane_sugar
             label: Cane Sugar (tan, main text)
             type: string
-          - name: Secret Passage
+          - name: secret_passage
             label: Secret Passage (dark background)
             type: string
       - name: sectionTitles

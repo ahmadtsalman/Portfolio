@@ -54,10 +54,10 @@ export type Section = {
 };
 
 export const palette = {
-  bat: data.palette["Bat Wing"],
-  espresso: data.palette["Espresso Martini"],
-  cane: data.palette["Cane Sugar"],
-  secret: data.palette["Secret Passage"],
+  bat: data.palette.bat_wing,
+  espresso: data.palette.espresso_martini,
+  cane: data.palette.cane_sugar,
+  secret: data.palette.secret_passage,
 };
 
 // Draft edits made in the boards view live in this browser only (localStorage).

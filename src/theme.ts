@@ -17,10 +17,10 @@ export function applyTheme() {
   set("--heading-case", theme.headingCase);
   set("--radius", theme.radius !== undefined ? `${theme.radius}px` : undefined);
   const p = data.palette as Record<string, string>;
-  set("--bat", p["Bat Wing"]);
-  set("--espresso", p["Espresso Martini"]);
-  set("--cane", p["Cane Sugar"]);
-  set("--secret", p["Secret Passage"]);
+  set("--bat", p["bat_wing"]);
+  set("--espresso", p["espresso_martini"]);
+  set("--cane", p["cane_sugar"]);
+  set("--secret", p["secret_passage"]);
   if (theme.fontsUrl) {
     let link = document.getElementById("theme-fonts") as HTMLLinkElement | null;
     if (!link) {
