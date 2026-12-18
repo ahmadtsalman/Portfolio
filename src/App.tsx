@@ -11,6 +11,7 @@ import {
   projects,
   resetDraft,
   galleryClass,
+  galleryStyle,
   sectionsOf,
   sheetColors,
   src,
@@ -357,12 +358,14 @@ function SheetBody({ project }: { project: Project }) {
   const sections = sectionsOf(project);
   return (
     <>
-        <h1>{project.t}</h1>
-        {project.m && <p className="sub">{project.m}</p>}
+        <div className={project.align ? `sheet-head align-${project.align}` : "sheet-head"}>
+          <h1>{project.t}</h1>
+          {project.m && <p className="sub">{project.m}</p>}
+        </div>
         {project.hero && <img className="sheet-hero" src={src(project.hero)} alt={project.t} />}
         {sections.map((section, i) => (
           <section
-            className={`sec${section.bg ? " sec-filled" : ""}${section.layout === "side" ? " sec-side" : ""}`}
+            className={`sec${section.bg ? " sec-filled" : ""}${section.layout === "side" ? " sec-side" : ""}${section.align ? ` align-${section.align}` : ""}`}
             key={section.title}
             style={{ background: section.bg, color: section.fg } as React.CSSProperties}
           >
@@ -393,7 +396,7 @@ function SheetBody({ project }: { project: Project }) {
               </div>
             )}
             {section.images && section.images.length > 0 && (
-              <div className={galleryClass(section)}>
+              <div className={galleryClass(section)} style={galleryStyle(section) as React.CSSProperties}>
                 {section.images.map((image, k) =>
                   section.captions?.[k] ? (
                     <figure key={image}>

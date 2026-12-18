@@ -234,6 +234,17 @@ content:
           - name: textSize
             label: Text size for this project (%, 100 = normal)
             type: number
+          - name: align
+            label: Alignment for the title, brief and tools
+            type: select
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
+                - value: right
+                  label: Right
           - name: brief
             label: Project brief
             type: text
@@ -269,6 +280,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
               - name: video
                 label: Video (mp4)
                 type: file
@@ -329,6 +363,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
           - name: ide
             label: Prototypes and documentation
             type: object
@@ -353,6 +410,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
           - name: cad
             label: CAD models
             type: object
@@ -377,6 +457,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
           - name: tech
             label: Technical drawings
             type: object
@@ -401,6 +504,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
           - name: fin
             label: Final project
             type: object
@@ -425,6 +551,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
           - name: vid
             label: Video (mp4)
             type: file
@@ -470,6 +619,29 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+              - name: picWidth
+                label: Picture area width (% of the page, 10–100; blank = full width)
+                type: number
+                options:
+                  min: 10
+                  max: 100
+              - name: perRow
+                label: Pictures per row (1–6; blank = use Picture size)
+                type: number
+                options:
+                  min: 1
+                  max: 6
+              - name: align
+                label: Alignment (text and pictures)
+                type: select
+                options:
+                  values:
+                    - value: left
+                      label: Left
+                    - value: center
+                      label: Center
+                    - value: right
+                      label: Right
       - name: palette
         label: Site colors (hex)
         type: object

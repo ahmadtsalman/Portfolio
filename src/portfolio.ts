@@ -4,10 +4,13 @@ export type Category = "engineering" | "design" | "prototyping";
 
 // Picture size chosen in the editor: large = 1 per row, medium = 2, small = 3.
 export type PictureSize = "default" | "large" | "medium" | "small";
-type Block = { text?: string | null; images?: string[]; size?: PictureSize };
+// Layout controls from Pages CMS: alignment, picture area width (%) and pictures per row.
+export type Align = "left" | "center" | "right";
+type Layout = { align?: Align; picWidth?: number | null; perRow?: number | null };
+type Block = { text?: string | null; images?: string[]; size?: PictureSize } & Layout;
 // Per-section design and extras, all editable in Pages CMS.
 export type Quote = { text: string; who?: string };
-type SectionDesign = { captions?: string[]; quotes?: Quote[]; bg?: string; fg?: string; layout?: "stack" | "side" };
+type SectionDesign = Layout & { captions?: string[]; quotes?: Quote[]; bg?: string; fg?: string; layout?: "stack" | "side" };
 export type Project = {
   id: string;
   cat: Category;
@@ -32,7 +35,8 @@ export type Project = {
   headingCase?: string;
   textSize?: number;
   titles?: Partial<Record<string, string>>;
-  secs?: { title: string; text?: string | null; images?: string[]; size?: PictureSize }[];
+  secs?: ({ title: string; text?: string | null; images?: string[]; size?: PictureSize } & Layout)[];
+  align?: Align;
 };
 
 export type Section = {
@@ -51,6 +55,9 @@ export type Section = {
   twoAcross?: boolean;
   oneAcross?: boolean;
   size?: PictureSize;
+  align?: Align;
+  picWidth?: number | null;
+  perRow?: number | null;
 };
 
 export const palette = {
@@ -126,6 +133,12 @@ export const src = (path: string) => {
   return import.meta.env.BASE_URL.replace(/\/$/, "") + "/" + path.replace(/^\/+/, "");
 };
 
+const layoutOf = (b: Layout) => ({
+  align: b.align || undefined,
+  picWidth: typeof b.picWidth === "number" ? b.picWidth : undefined,
+  perRow: typeof b.perRow === "number" ? b.perRow : undefined,
+});
+
 // Sections in order; empty ones are dropped so the numbering stays continuous.
 export function sectionsOf(p: Project): Section[] {
   const defaults = data.sectionTitles as Record<string, string>;
@@ -133,11 +146,11 @@ export function sectionsOf(p: Project): Section[] {
   if (p.secs?.length) {
     return p.secs
       .filter((s) => s.text || s.images?.length)
-      .map((s) => ({ title: s.title, text: s.text, images: s.images ?? [], twoAcross: true, size: s.size }));
+      .map((s) => ({ title: s.title, text: s.text, images: s.images ?? [], twoAcross: true, size: s.size, ...layoutOf(s) }));
   }
   const out: Section[] = [];
-  if (p.brief) out.push({ title: T("brief"), text: p.brief });
-  if (p.tools?.length) out.push({ title: T("tools"), chips: p.tools });
+  if (p.brief) out.push({ title: T("brief"), text: p.brief, align: p.align });
+  if (p.tools?.length) out.push({ title: T("tools"), chips: p.tools, align: p.align });
   p.extra?.forEach((e) => {
     if (e && (e.text || e.images?.length || e.video || e.embed || e.quotes?.length))
       out.push({
@@ -145,6 +158,7 @@ export function sectionsOf(p: Project): Section[] {
         text: e.text,
         images: e.images ?? [],
         size: e.size,
+        ...layoutOf(e),
         video: e.video || undefined,
         embed: e.embed || undefined,
         captions: e.captions,
@@ -164,7 +178,7 @@ export function sectionsOf(p: Project): Section[] {
   blocks.forEach(([key, b]) => {
     const title = T(key);
     if (b && (b.text || b.images?.length))
-      out.push({ title, text: b.text, images: b.images ?? [], oneAcross: key === "tech", size: b.size });
+      out.push({ title, text: b.text, images: b.images ?? [], oneAcross: key === "tech", size: b.size, ...layoutOf(b) });
   });
   if (p.vid) out.push({ title: T("vid"), video: p.vid });
   if (p.documents?.length) out.push({ title: T("docs"), documents: p.documents });
@@ -172,7 +186,15 @@ export function sectionsOf(p: Project): Section[] {
 }
 
 // CSS class for a section's picture grid. An editor-chosen size wins over the default layout.
+export function galleryStyle(section: Section): Record<string, string> {
+  const style: Record<string, string> = {};
+  if (section.perRow) style["--per-row"] = String(Math.min(6, Math.max(1, Math.round(section.perRow))));
+  if (section.picWidth) style.width = `${Math.min(100, Math.max(10, section.picWidth))}%`;
+  return style;
+}
+
 export function galleryClass(section: Section): string {
+  if (section.perRow) return "gal per-row";
   const bySize: Record<string, string> = { large: " one", medium: " two", small: " three" };
   if (section.size && bySize[section.size]) return "gal" + bySize[section.size];
   return `gal${section.twoAcross ? " two" : ""}${section.oneAcross ? " one" : ""}`;
