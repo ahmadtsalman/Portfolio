@@ -10,7 +10,8 @@
       "fg": "#FFF8F2",
       "accent": "#8A2E0E",
       "headingCase": "uppercase",
-      "textSize": 80,
+      "textSize": 100,
+      "align": "center",
       "brief": "<b>The problem.</b> How do you provide Independent Workers the security of knowing that they have a place and availability to work. How do spaces like libraries prepare for the modern age and this influx of freelancers, independent workers in the 21st century<br><br><b>The solution.</b> Common Space is a system, not a single product: the booking app, the QR mat, the floor display, the reception view, and the coaster all run on one live status. The coaster is the piece that lives on the table. Every booking, check-in and countdown appears as light that anyone in the room can read.<br><br>I built the Common Space Coaster, the physical piece of our team's booking system. Over three weeks I took it from a mid-fidelity mockup to a working, press-fit prototype that runs on battery and talks to our app over Bluetooth, in time for the December 9 Showcase.<br><br><b>Team Purple Rain:</b> Isa Pan, Max Davidoff, Maha Rehman, Ahmad Salman.<br><b>My role:</b> Lead product engineer for the coaster: CAD, printing, electronics, firmware link, renders, exploded view; led stakeholder interviews and synthesis",
       "tools": [
         "SolidWorks CAD",
@@ -18,7 +19,7 @@
         "3D printing (PLA and PETG)",
         "Soldering",
         "Claude Code",
-        "NFC",
+        "Arduino",
         "Adafruit Perma-Proto",
         "LiPo 3.7 V, 1100 mAh"
       ],
@@ -30,8 +31,8 @@
             "/case-studies/common-space-coaster/stakeholder-grid.png"
           ],
           "size": "default",
-          "picWidth": 35,
-          "align": "center",
+          "picWidth": 50,
+          "align": "left",
           "captions": [
             "Influence-interest grid from our FigJam board (team, September)."
           ],
@@ -45,7 +46,7 @@
             "/case-studies/common-space-coaster/staged-room.jpg"
           ],
           "size": "medium",
-          "align": "center",
+          "align": "left",
           "captions": [
             "Stakeholder engagement"
           ],
@@ -119,9 +120,6 @@
             },
             {
               "text": "Lockers come up constantly. People ask where they can store their things, ... we have no lockers. .... How would they lock?"
-            },
-            {
-              "text": "...the furniture is immovable..."
             }
           ],
           "layout": "stack"
@@ -132,12 +130,12 @@
           "layout": "stack"
         },
         {
-          "title": "Individual project idea",
+          "title": "The Idea",
           "text": "A physical coaster that would be the physical component to our booking UI; it would have LED indicators, show when a space is booked, show when someone is at the space, and also when there are spaces available. It also has onboarding for those who would want to get into the app, as well as wireless charging. These pucks are also space monitors showcasing which spaces are the noisiest and where people tend to be at the most.<br><br>For the next three weeks, I will take the coaster from concept to an assemblable prototype. On December 9th, I will present the 3D-printed coaster, the KeyShot render, an exploded-view drawing of the assembly, and a summary of what I learned from stakeholder feedback and print iterations. The prototype will physically demonstrate the LED status states, and the render will show the full intended function, including onboarding, wireless charging, and the sensing features. I will not build the sensing, charging, or onboarding functions in this timeframe.",
           "layout": "stack"
         },
         {
-          "title": "Individual project plan",
+          "title": "The Plan",
           "text": "<b>An assemblable coaster.</b> This is the part I care most about. I want it to stand out and be representative of the goals I have, and I need it to resemble the final product the most at first glance.<br><b>The render.</b> The render carries the features the physical product doesn't, showcasing what is effectively the dream visualization of my project.<br><b>LEDs.</b> Independent workers told us they want something minimal and intuitive, so the status has to read at a glance.<br><br>Print time is effectively my main constraint. A full coaster print takes hours, so I'll print test pieces first, run the full prints overnight, and have the last structural print done by December 5th. December 7 to 9 is for finishing and prep.<br><br><b>Week 1 (Nov 23 to 29): CAD and first prints</b><br><b>Week 2 (Nov 30 to Dec 6): wiring, LEDs, and starting the render</b><br><b>Week 3 (Dec 7 to 9): render, mat, and Showcase prep</b>",
           "layout": "stack"
         },
