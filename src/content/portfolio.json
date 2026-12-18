@@ -211,6 +211,12 @@
           "layout": "side"
         },
         {
+          "title": "The light language",
+          "text": "There is six states that are prevalent in this coaster design<br><br><b>Available:</b> Solid green. Sit down, or book it<br><b>Booked soon:</b> Yellow fading to red over 2 minutes. Someone is on their way<br><b>Checking in:</b> Purple light spinning around the ring. Your tap registered<br><b>In use:</b> Red, slowly breathing. Occupied, and the seat is held even while you step away<br><b>Ending soon:</b> Three pulses, then a white sweep counting down the last minute. Time to wrap up or extend<br><b>Ended:</b> White, slowly breathing. Session over; the table resets<br><br>A booking made in the app changes the table's status. The controller app sends that state to the coaster over Bluetooth Low Energy, and the ESP32-C3 plays the matching light pattern on the ring. Tapping the NFC tag starts check-in, which shows as the purple spin.",
+          "video": "/case-studies/common-space-coaster/light-states.mp4",
+          "layout": "stack"
+        },
+        {
           "title": "Engineering drawing",
           "text": "SolidWorks drawing of the final assembly (COASTER).",
           "images": [
@@ -223,21 +229,6 @@
           "title": "Interactive exploded view",
           "text": "I built an interactive 3D exploded view as a map of the product. It separates the 9 parts in the Showcase prototype from the 2 parts planned for the production design, and it shows all six light states live on the model.",
           "embed": "/case-studies/common-space-coaster/exploded.html",
-          "layout": "stack"
-        },
-        {
-          "title": "Parts",
-          "text": "The parts list comes from the SolidWorks assembly (COASTER.SLDASM). The last two rows are in the production design only.<br><br><b>1. NFC check-in tag</b> (Passive NFC tag): Tap a phone and Common Space opens on this exact table, even before the app is installed<br><b>2. Top shell</b> (Coaster_MF_Top, PLA print): Matte lid with a raised rim that keeps a cup or phone centred; press-fits to the band<br><b>3. Light band</b> (Coaster_MF_LED, translucent diffuser): Blends 16 LEDs into one even 360° glow<br><b>4. NeoPixel ring</b> (WS2812 RGB, 16 pixels): Draws every light state<br><b>5. Microcontroller</b> (Seeed Studio XIAO ESP32-C3): Runs the light patterns and the Bluetooth link to the app<br><b>6. Wiring board</b> (Adafruit Perma-Proto, small): Soldered backbone joining battery, controller and LEDs<br><b>7. Battery</b> (LiPo 3.7 V, 1100 mAh (503450)): Cordless power; the app reads its charge<br><b>8. Base shell</b> (Coaster_MF_Base, PLA print): A pocket for every part; press-fits to the band<br><b>9. Feet</b> (×4): Lift the shell so it sits level and doesn't scratch<br><b>10. Qi charging coil</b> (Copper coil on ferrite shield): Production design: charges the user's phone after check-in<br><b>11. Location tracker</b> (GPS + Bluetooth module, ceramic patch antenna): Production design: reports where the coaster is, so lost ones are found<br><br><b>Built for service.</b> The coaster uses no adhesive and no screws. The top and base shells press-fit onto the light band, and every component sits in its own pocket. A staff member can open it, swap or charge a part, and close it again by hand.",
-          "images": [
-            "/case-studies/common-space-coaster/exploded-view.png"
-          ],
-          "size": "large",
-          "layout": "side"
-        },
-        {
-          "title": "The light language",
-          "text": "There is six states that are prevalent in this coaster design<br><br><b>Available:</b> Solid green. Sit down, or book it<br><b>Booked soon:</b> Yellow fading to red over 2 minutes. Someone is on their way<br><b>Checking in:</b> Purple light spinning around the ring. Your tap registered<br><b>In use:</b> Red, slowly breathing. Occupied, and the seat is held even while you step away<br><b>Ending soon:</b> Three pulses, then a white sweep counting down the last minute. Time to wrap up or extend<br><b>Ended:</b> White, slowly breathing. Session over; the table resets<br><br>A booking made in the app changes the table's status. The controller app sends that state to the coaster over Bluetooth Low Energy, and the ESP32-C3 plays the matching light pattern on the ring. Tapping the NFC tag starts check-in, which shows as the purple spin.",
-          "video": "/case-studies/common-space-coaster/light-states.mp4",
           "layout": "stack"
         },
         {
