@@ -35,6 +35,39 @@ content:
           - name: line
             label: Line under your name
             type: text
+      - name: theme
+        label: Site design (fonts, sizes, corners)
+        type: object
+        fields:
+          - name: fontsUrl
+            label: Google Fonts link (copy the "embed" URL from fonts.google.com)
+            type: string
+          - name: headingFont
+            label: Heading font name (exactly as on Google Fonts)
+            type: string
+          - name: bodyFont
+            label: Body text font name
+            type: string
+          - name: menuFont
+            label: Menu font name
+            type: string
+          - name: bodySize
+            label: Base text size (px, default 21)
+            type: number
+          - name: headingCase
+            label: Heading style
+            type: select
+            options:
+              values:
+                - value: uppercase
+                  label: ALL CAPS
+                - value: none
+                  label: As typed
+                - value: capitalize
+                  label: Capitalize Each Word
+          - name: radius
+            label: Picture corner rounding (px)
+            type: number
       - name: about
         label: About me
         type: object
@@ -178,6 +211,29 @@ content:
           - name: fg
             label: Card text color (hex)
             type: string
+          - name: accent
+            label: Accent color (hex) — quotes, exploded-view highlights
+            type: string
+          - name: headingFont
+            label: Heading font for this project (Google Fonts name, blank = site font)
+            type: string
+          - name: bodyFont
+            label: Body font for this project (blank = site font)
+            type: string
+          - name: headingCase
+            label: Heading style for this project
+            type: select
+            options:
+              values:
+                - value: uppercase
+                  label: ALL CAPS
+                - value: none
+                  label: As typed
+                - value: capitalize
+                  label: Capitalize Each Word
+          - name: textSize
+            label: Text size for this project (%, 100 = normal)
+            type: number
           - name: brief
             label: Project brief
             type: text
@@ -218,6 +274,36 @@ content:
                 type: file
               - name: embed
                 label: Embedded page (path to an .html file in public/)
+                type: string
+              - name: captions
+                label: Picture captions (same order as the pictures)
+                type: string
+                list: true
+              - name: quotes
+                label: Quotes
+                type: object
+                list: true
+                fields:
+                  - name: text
+                    label: Quote
+                    type: text
+                  - name: who
+                    label: Who said it
+                    type: string
+              - name: layout
+                label: Layout
+                type: select
+                options:
+                  values:
+                    - value: stack
+                      label: Text above pictures
+                    - value: side
+                      label: Text beside pictures
+              - name: bg
+                label: Section background color (hex, blank = project color)
+                type: string
+              - name: fg
+                label: Section text color (hex)
                 type: string
           - name: sk
             label: Sketches
@@ -384,6 +470,22 @@ content:
                       label: Medium (2 per row)
                     - value: small
                       label: Small (3 per row)
+      - name: palette
+        label: Site colors (hex)
+        type: object
+        fields:
+          - name: Bat Wing
+            label: Bat Wing (olive)
+            type: string
+          - name: Espresso Martini
+            label: Espresso Martini (brown)
+            type: string
+          - name: Cane Sugar
+            label: Cane Sugar (tan, main text)
+            type: string
+          - name: Secret Passage
+            label: Secret Passage (dark background)
+            type: string
       - name: sectionTitles
         label: Section headings (apply to every project)
         type: object
@@ -416,3 +518,57 @@ content:
             label: Documents
             type: string
  
+
+  # ---------------------------------------------------------------------------
+  # Common Space Coaster: interactive exploded view (parts text and colors)
+  # ---------------------------------------------------------------------------
+  - name: coaster-exploded
+    label: Coaster exploded view
+    type: file
+    path: public/case-studies/common-space-coaster/exploded.json
+    format: json
+    fields:
+      - name: stageTop
+        label: 3D stage color, top (hex)
+        type: string
+      - name: stageBottom
+        label: 3D stage color, bottom (hex)
+        type: string
+      - name: panel
+        label: Info panel background (hex)
+        type: string
+      - name: panelText
+        label: Info panel text color (hex)
+        type: string
+      - name: assembledTitle
+        label: Title when assembled
+        type: string
+      - name: assembledText
+        label: Text when assembled
+        type: text
+      - name: parts
+        label: Parts (top to bottom; keep the ID as is)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{n}"
+        fields:
+          - name: id
+            label: ID (do not change)
+            type: string
+          - name: n
+            label: Name
+            type: string
+          - name: role
+            label: What it does
+            type: text
+          - name: spec
+            label: Specification
+            type: string
+          - name: q
+            label: Stakeholder quote (optional)
+            type: text
+          - name: pro
+            label: Production design only
+            type: boolean

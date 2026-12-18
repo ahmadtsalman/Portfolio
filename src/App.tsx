@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ProjectEditor } from "./ProjectEditor";
 import site from "./content/site.json";
+import { loadFonts } from "./theme";
 import {
   blobs,
   pages,
@@ -318,10 +319,19 @@ function Sheet({ project }: { project: Project }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [project]);
 
+  useEffect(() => loadFonts([project.headingFont, project.bodyFont]), [project]);
+
+  const design: Record<string, string> = { background: bg, color: fg, "--ink": fg, "--sbg": bg };
+  if (project.accent) design["--accent"] = project.accent;
+  if (project.headingFont) design["--block"] = `"${project.headingFont}", Impact, sans-serif`;
+  if (project.bodyFont) design["--serif"] = `"${project.bodyFont}", Georgia, serif`;
+  if (project.headingCase) design["--heading-case"] = project.headingCase;
+  if (project.textSize) design["--text-scale"] = String(project.textSize / 100);
+
   return (
     <article
       className="sheet"
-      style={{ background: bg, color: fg, "--ink": fg, "--sbg": bg } as React.CSSProperties}
+      style={design as React.CSSProperties}
       key={project.id}
     >
       <div className="sheet-inner">
@@ -334,6 +344,15 @@ function Sheet({ project }: { project: Project }) {
   );
 }
 
+// Pass the project's colors and fonts to an embedded page (the exploded view reads them).
+function embedSrc(path: string, project: Project) {
+  const [bg, fg] = colorsOf(project);
+  const q = new URLSearchParams({ bg, fg, accent: project.accent || fg });
+  if (project.headingFont) q.set("head", project.headingFont);
+  if (project.bodyFont) q.set("body", project.bodyFont);
+  return `${src(path)}?${q}`;
+}
+
 function SheetBody({ project }: { project: Project }) {
   const sections = sectionsOf(project);
   return (
@@ -342,14 +361,30 @@ function SheetBody({ project }: { project: Project }) {
         {project.m && <p className="sub">{project.m}</p>}
         {project.hero && <img className="sheet-hero" src={src(project.hero)} alt={project.t} />}
         {sections.map((section, i) => (
-          <section className="sec" key={section.title}>
+          <section
+            className={`sec${section.bg ? " sec-filled" : ""}${section.layout === "side" ? " sec-side" : ""}`}
+            key={section.title}
+            style={{ background: section.bg, color: section.fg } as React.CSSProperties}
+          >
             <h3>
               <i>{String(i + 1).padStart(2, "0")}</i>
               {section.title}
             </h3>
-            {section.text && (
-              <p className="body" dangerouslySetInnerHTML={{ __html: section.text }} />
-            )}
+            <div className="sec-text">
+              {section.text && (
+                <p className="body" dangerouslySetInnerHTML={{ __html: section.text }} />
+              )}
+              {section.quotes && section.quotes.length > 0 && (
+                <div className="quotes">
+                  {section.quotes.map((quote) => (
+                    <blockquote key={quote.text}>
+                      <p>{quote.text}</p>
+                      {quote.who && <cite>{quote.who}</cite>}
+                    </blockquote>
+                  ))}
+                </div>
+              )}
+            </div>
             {section.chips && (
               <div className="chips">
                 {section.chips.map((chip) => (
@@ -359,13 +394,20 @@ function SheetBody({ project }: { project: Project }) {
             )}
             {section.images && section.images.length > 0 && (
               <div className={galleryClass(section)}>
-                {section.images.map((image) => (
-                  <img key={image} src={src(image)} alt="" loading="lazy" />
-                ))}
+                {section.images.map((image, k) =>
+                  section.captions?.[k] ? (
+                    <figure key={image}>
+                      <img src={src(image)} alt={section.captions[k]} loading="lazy" />
+                      <figcaption>{section.captions[k]}</figcaption>
+                    </figure>
+                  ) : (
+                    <img key={image} src={src(image)} alt="" loading="lazy" />
+                  ),
+                )}
               </div>
             )}
             {section.embed && (
-              <iframe className="embed" src={src(section.embed)} title={section.title} loading="lazy" />
+              <iframe className="embed" src={embedSrc(section.embed, project)} title={section.title} loading="lazy" />
             )}
             {section.video && (
               <video className="video" src={src(section.video)} controls playsInline preload="metadata" />

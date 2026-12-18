@@ -40,3 +40,11 @@ In `#/boards` you can click Edit on a board to change its text, colors and image
 ### Section headings
 
 Headings such as "Sketches" and "CAD models" are now text in `src/content/portfolio.json` under `sectionTitles` (applies to every project). To rename one for a single project, add `"titles": { "sk": "Early ideas" }` to that project (keys: brief, tools, sk, ide, cad, tech, fin, vid, docs).
+
+## Design settings you can change in Pages CMS
+
+- **Site text → Site design:** Google Fonts link, heading/body/menu font names, base text size, heading style (ALL CAPS, as typed, capitalized) and picture corner rounding. These apply to the whole site.
+- **Projects → Site colors:** the four palette colors used for the background blobs, menu and default page colors.
+- **Projects → each project:** page background and text color, accent color (quote bars and the highlighted parts in an exploded view), a heading and body font just for that project, heading style and text size (%).
+- **Projects → each extra section:** text, pictures and picture size, picture captions (same order as the pictures), quotes (with who said them), layout (text above or beside the pictures), section background and text color, a video, or an embedded page.
+- **Coaster exploded view:** the part names, descriptions, specs, quotes, which parts are "production design", the stage and panel colors, and the text shown when assembled. Its highlight color and fonts follow the project's accent color and fonts.

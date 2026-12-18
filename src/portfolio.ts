@@ -5,6 +5,9 @@ export type Category = "engineering" | "design" | "prototyping";
 // Picture size chosen in the editor: large = 1 per row, medium = 2, small = 3.
 export type PictureSize = "default" | "large" | "medium" | "small";
 type Block = { text?: string | null; images?: string[]; size?: PictureSize };
+// Per-section design and extras, all editable in Pages CMS.
+export type Quote = { text: string; who?: string };
+type SectionDesign = { captions?: string[]; quotes?: Quote[]; bg?: string; fg?: string; layout?: "stack" | "side" };
 export type Project = {
   id: string;
   cat: Category;
@@ -22,7 +25,12 @@ export type Project = {
   fin: Block;
   vid?: string;
   documents?: { title: string; file: string }[];
-  extra?: { title: string; text?: string | null; images?: string[]; size?: PictureSize; video?: string; embed?: string }[];
+  extra?: ({ title: string; text?: string | null; images?: string[]; size?: PictureSize; video?: string; embed?: string } & SectionDesign)[];
+  accent?: string;
+  headingFont?: string;
+  bodyFont?: string;
+  headingCase?: string;
+  textSize?: number;
   titles?: Partial<Record<string, string>>;
   secs?: { title: string; text?: string | null; images?: string[]; size?: PictureSize }[];
 };
@@ -34,6 +42,11 @@ export type Section = {
   chips?: string[];
   video?: string;
   embed?: string;
+  captions?: string[];
+  quotes?: Quote[];
+  bg?: string;
+  fg?: string;
+  layout?: "stack" | "side";
   documents?: { title: string; file: string }[];
   twoAcross?: boolean;
   oneAcross?: boolean;
@@ -126,8 +139,20 @@ export function sectionsOf(p: Project): Section[] {
   if (p.brief) out.push({ title: T("brief"), text: p.brief });
   if (p.tools?.length) out.push({ title: T("tools"), chips: p.tools });
   p.extra?.forEach((e) => {
-    if (e && (e.text || e.images?.length || e.video || e.embed))
-      out.push({ title: e.title, text: e.text, images: e.images ?? [], size: e.size, video: e.video || undefined, embed: e.embed || undefined });
+    if (e && (e.text || e.images?.length || e.video || e.embed || e.quotes?.length))
+      out.push({
+        title: e.title,
+        text: e.text,
+        images: e.images ?? [],
+        size: e.size,
+        video: e.video || undefined,
+        embed: e.embed || undefined,
+        captions: e.captions,
+        quotes: e.quotes,
+        bg: e.bg || undefined,
+        fg: e.fg || undefined,
+        layout: e.layout,
+      });
   });
   const blocks: [string, Block | undefined][] = [
     ["sk", p.sk],

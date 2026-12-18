@@ -163,5 +163,14 @@
     "engineering": "Applying engineering fundamentals to projects.",
     "design": "Creating and curating experiences, products and services.",
     "prototyping": "For this class, all the projects had a 3 week time frame from conceptualization to product."
+  },
+  "theme": {
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Playfair+Display+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap",
+    "headingFont": "Archivo Black",
+    "bodyFont": "EB Garamond",
+    "menuFont": "Playfair Display SC",
+    "bodySize": 21,
+    "headingCase": "uppercase",
+    "radius": 8
   }
 }

@@ -1,0 +1,98 @@
+{
+  "stageTop": "#5a5b5e",
+  "stageBottom": "#2c2c2e",
+  "panel": "#FFFFFF",
+  "panelText": "#2A1A10",
+  "assembledTitle": "Common Space Coaster",
+  "assembledText": "Exploded view, 11 parts. The parts marked in orange (the Qi charging coil and location tracker) belong to the production design.",
+  "parts": [
+    {
+      "id": "nfc",
+      "n": "NFC check-in tag",
+      "role": "Tap a phone and Common Space opens on this exact table, even before the app is installed",
+      "spec": "Passive NFC tag",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "top",
+      "n": "Top shell",
+      "role": "Matte lid with a raised rim that keeps a cup or phone centred; press-fits to the band",
+      "spec": "Coaster_MF_Top, PLA print",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "qi",
+      "n": "Qi charging coil",
+      "role": "Production design: charges the user's phone after check-in",
+      "spec": "Copper coil on ferrite shield",
+      "q": "If it's a charger too, that's a nice incentive to check in.",
+      "pro": true
+    },
+    {
+      "id": "rfid",
+      "n": "Location tracker",
+      "role": "Production design: reports where the coaster is, so lost ones are found",
+      "spec": "GPS + Bluetooth module, ceramic patch antenna",
+      "q": "I would definitely worry about theft with that at a public library.",
+      "pro": true
+    },
+    {
+      "id": "band",
+      "n": "Light band",
+      "role": "Blends 16 LEDs into one even 360° glow",
+      "spec": "Coaster_MF_LED, translucent diffuser",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "ring",
+      "n": "NeoPixel ring",
+      "role": "Draws every light state",
+      "spec": "WS2812 RGB, 16 pixels",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "mcu",
+      "n": "Microcontroller",
+      "role": "Runs the light patterns and the Bluetooth link to the app",
+      "spec": "Seeed Studio XIAO ESP32-C3",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "proto",
+      "n": "Wiring board",
+      "role": "Soldered backbone joining battery, controller and LEDs",
+      "spec": "Adafruit Perma-Proto, small",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "batt",
+      "n": "Battery",
+      "role": "Cordless power; the app reads its charge",
+      "spec": "LiPo 3.7 V, 1100 mAh (503450)",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "base",
+      "n": "Base shell",
+      "role": "A pocket for every part; press-fits to the band",
+      "spec": "Coaster_MF_Base, PLA print",
+      "q": "",
+      "pro": false
+    },
+    {
+      "id": "feet",
+      "n": "Feet",
+      "role": "Lift the shell so it sits level and doesn't scratch",
+      "spec": "FEET · × 4",
+      "q": "",
+      "pro": false
+    }
+  ]
+}

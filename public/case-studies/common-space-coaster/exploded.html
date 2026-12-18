@@ -4,7 +4,7 @@
 <style>
 :root{--card:#FFF8F2;--white:#fff;--ink:#2A1A10;--muted:#8A6A55;--line:#F2D9C6;--amber:#F28C28;--pr:#E8601C;--pr2:#FFB27A;--stage:#C4471D;--stage2:#FFFFFF;--stink:#fff;--stmuted:#FFE3D1}
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
-body{background:transparent;color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif}
+body{background:transparent;color:var(--ink);font:17px/1.5 var(--body-font,"EB Garamond",Georgia,serif)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 h2,h3{margin:0;font-weight:600}p{margin:0}
@@ -61,11 +61,11 @@ h2,h3{margin:0;font-weight:600}p{margin:0}
 .legend{font-size:13px;color:var(--stmuted);display:flex;gap:14px;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:8px;height:8px;border-radius:50%;background:var(--olive)}
-.stage{height:min(620px,78vh);min-height:420px;background:radial-gradient(120% 90% at 50% 10%,#5a5b5e,#2c2c2e)}
+.stage{height:min(620px,78vh);min-height:420px;background:radial-gradient(120% 90% at 50% 10%,var(--stage-top,#5a5b5e),var(--stage-bottom,#2c2c2e))}
 @media(max-width:980px){.stage{height:60vh}}
-.panel{background:#FFFFFF!important;color:var(--ink)}
+.panel{background:var(--panel,#FFFFFF)!important;color:var(--panel-ink,var(--ink))}
 .xgrid{flex:none}
-.panel h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-weight:400}.legend{color:#FFF8F2!important}</style></head><body>
+.panel h3{font-family:var(--head-font,"Archivo Black",sans-serif);text-transform:uppercase;font-weight:400}.legend{color:var(--fg,#FFF8F2)!important}</style></head><body>
 <section class="slide dark xv" id="exploded" data-title="Exploded view">
   <div class="in">
     <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
@@ -125,6 +125,17 @@ const PARTS=[
  {id:"batt", n:"Battery", pro:false, role:"Cordless power; the app reads its charge", spec:"LiPo 3.7 V, 1100 mAh (503450)"},
  {id:"base", n:"Base shell", pro:false, role:"A pocket for every part; press-fits to the band", spec:"Coaster_MF_Base, PLA print"},
  {id:"feet", n:"Feet", pro:false, role:"Lift the shell so it sits level and doesn't scratch", spec:"FEET · × 4"}];
+// Text and colors are edited in Pages CMS (exploded.json); colors and fonts also come from the project page.
+const URLP=new URLSearchParams(location.search);
+const CFG=await fetch("exploded.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)||{};
+if(Array.isArray(CFG.parts)){const byId=Object.fromEntries(CFG.parts.map(p=>[p.id,p]));PARTS.forEach(p=>{const c=byId[p.id];if(c){p.n=c.n||p.n;p.role=c.role||p.role;p.spec=c.spec||p.spec;p.q=c.q||undefined;p.pro=!!c.pro;}});}
+{const r=document.documentElement.style,set=(k,v)=>v&&r.setProperty(k,v);
+ set("--pr",URLP.get("accent"));set("--fg",URLP.get("fg"));set("--stage-top",CFG.stageTop);set("--stage-bottom",CFG.stageBottom);set("--panel",CFG.panel);set("--panel-ink",CFG.panelText);
+ const fam=(n,fb)=>n?`"${n}", ${fb}`:null;const head=URLP.get("head"),bodyF=URLP.get("body");
+ if(head||bodyF){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+[head,bodyF].filter(Boolean).map(f=>"family="+encodeURIComponent(f).replace(/%20/g,"+")).join("&")+"&display=swap";document.head.appendChild(l);}
+ set("--head-font",fam(head,'"Archivo Black", sans-serif'));set("--body-font",fam(bodyF,'"EB Garamond", Georgia, serif'));}
+const ASM_T=CFG.assembledTitle||"Common Space Coaster",ASM_X=CFG.assembledText||"Exploded view, 11 parts. The parts marked in orange (the Qi charging coil and location tracker) belong to the production design.";
+
 const ASM={feet:-2.6,base:0,batt:1.6,proto:7,mcu:8.6,ring:9.4,band:10,rfid:12.6,qi:14.2,top:19,nfc:22.6};
 const STACK=["feet","base","batt","proto","mcu","ring","band","rfid","qi","top","nfc"];
 const GAP=16, R_OUT={feet:33,base:39,batt:30,proto:26,mcu:14,ring:36,band:38.5,rfid:31,qi:22,top:39,nfc:7};
@@ -293,7 +304,7 @@ const order=PARTS.map(p=>p.id);
 function setExplode(v){target=v;$("xBtn").textContent=v?"Assemble":"Explode";controls.autoRotate=!v;$("hint").style.opacity=v?0:1;if(!v)select(null);}
 function select(id){sel=id;const p=PARTS.find(x=>x.id===id);
   if(!p){$("pinfo").innerHTML=target?`<p class="num">Exploded · 11 parts</p><h3>Pick a part</h3><p class="prole" style="margin-top:10px">Tap any part, or a numbered label, or step through with the arrows. Orange rings mark parts of the production design.</p>`:
-    `<p class="num">Assembled</p><h3>Common Space Coaster</h3><p class="prole" style="margin-top:10px">Exploded view, 11 parts. The parts marked in orange (the Qi charging coil and location tracker) belong to the production design.</p>`;}
+    `<p class="num">Assembled</p><h3>${ASM_T}</h3><p class="prole" style="margin-top:10px">${ASM_X}</p>`;}
   else{const i=order.indexOf(id)+1;$("pinfo").innerHTML=`<p class="num">Part ${i} of 11</p><h3>${p.n}</h3><p style="margin:10px 0"><span class="badge ${p.pro?"pro":""}"><i></i>${p.pro?"Production design":"In the Showcase prototype"}</span></p><p class="prole">${p.role}</p>${p.q?`<p class="pq">“${p.q}”<small>User test participant</small></p>`:""}<p class="pspec" style="margin-top:14px">${p.spec}</p>`;}
   tags.forEach(t=>t.el.classList.toggle("sel",t.id===id));}
 $("xBtn").onclick=()=>setExplode(target?0:1);
