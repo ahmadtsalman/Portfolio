@@ -30,6 +30,7 @@
             "/case-studies/common-space-coaster/stakeholder-grid.png"
           ],
           "size": "default",
+          "picWidth": 70,
           "captions": [
             "Influence-interest grid from our FigJam board (team, September)."
           ],
@@ -43,6 +44,7 @@
             "/case-studies/common-space-coaster/staged-room.jpg"
           ],
           "size": "medium",
+          "align": "center",
           "captions": [
             "Stakeholder engagement"
           ],
