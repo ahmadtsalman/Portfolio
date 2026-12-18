@@ -32,17 +32,28 @@
         },
         {
           "title": "Team presentations",
-          "size": "large",
+          "size": "medium",
           "images": [
+            "/case-studies/common-space-coaster/deck-5.jpg",
             "/case-studies/common-space-coaster/growth-loop.jpg",
             "/case-studies/common-space-coaster/what-we-validated.jpg",
-            "/case-studies/common-space-coaster/what-needed-work.jpg"
+            "/case-studies/common-space-coaster/what-needed-work.jpg",
+            "/case-studies/common-space-coaster/deck-11.jpg",
+            "/case-studies/common-space-coaster/deck-12.jpg"
           ],
           "text": "We presented the concept twice before the individual projects began, and all four of us built both decks.<br><br><b>1. Common Space: Making Spaces Work for You.</b> This deck split the system into five parts and tied each one to the pain points and quotes we'd heard. Its conclusion was a growth loop: workers find the right space, spaces learn what workers need, spaces adapt, and better spaces get seen, which also opens a consulting opportunity.<br><br><b>2. Common Space: Refined Concept.</b> This is what we changed in response to the feedback on our initial concept:"
         },
         {
           "title": "What we heard",
           "text": "We worked in cycles: iterate, build a prototype, test it with stakeholders, and go again.<br><br><b>Seats are the scarce resource.</b> \"I can spend money on coffee or food… but a seat is very hard to get. I'm always worried about that.\" (remote software contractor, round 2)<br><b>Stepping away is risky.</b> \"Your stuff might get stolen… people might argue about why you're taking that seat even though you're not using it.\" (same participant)<br><b>Fairness needs a limit.</b> A student founder worried that people would leave their things and vanish for hours, and suggested about one hour as a fair away limit.<br><b>Hosts can't see their own space.</b> Walk-ins have set up in an open room, only to be displaced by someone who booked it, \"a number of times.\" Staff copy bookings onto a whiteboard each morning and miss later ones. (Jessica Bayless, librarian)<br><b>Free space goes undiscovered.</b> \"I know there are libraries nearby, but I'm not sure if I need a membership or something.\" (remote software contractor)<br><b>A physical token settles disputes.</b> \"You don't have to beef with someone.\" (round 3 participant, on the coaster)"
+        },
+        {
+          "title": "Individual project idea",
+          "text": "A physical coaster that would be the physical component to our booking UI; it would have LED indicators, show when a space is booked, show when someone is at the space, and also when there are spaces available. It also has onboarding for those who would want to get into the app, as well as wireless charging. These pucks are also space monitors showcasing which spaces are the noisiest and where people tend to be at the most.<br><br>For the next three weeks, I will take the coaster from concept to an assemblable prototype. On December 9th, I will present the 3D-printed coaster, the KeyShot render, an exploded-view drawing of the assembly, and a summary of what I learned from stakeholder feedback and print iterations. The prototype will physically demonstrate the LED status states, and the render will show the full intended function, including onboarding, wireless charging, and the sensing features. I will not build the sensing, charging, or onboarding functions in this timeframe."
+        },
+        {
+          "title": "Individual project plan",
+          "text": "<b>An assemblable coaster.</b> This is the part I care most about. I want it to stand out and be representative of the goals I have, and I need it to resemble the final product the most at first glance.<br><b>The render.</b> The render carries the features the physical product doesn't, showcasing what is effectively the dream visualization of my project.<br><b>LEDs.</b> Independent workers told us they want something minimal and intuitive, so the status has to read at a glance.<br><br>Print time is effectively my main constraint. A full coaster print takes hours, so I'll print test pieces first, run the full prints overnight, and have the last structural print done by December 5th. December 7 to 9 is for finishing and prep.<br><br><b>Week 1 (Nov 23 to 29): CAD and first prints</b><br><b>Week 2 (Nov 30 to Dec 6): wiring, LEDs, and starting the render</b><br><b>Week 3 (Dec 7 to 9): render, mat, and Showcase prep</b>"
         },
         {
           "title": "Sketches",
