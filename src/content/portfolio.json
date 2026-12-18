@@ -5,9 +5,12 @@
       "cat": "engineering",
       "t": "Common Space Coaster",
       "m": "Fall 2026. Integrated Product Development: Processes, Methods & Tools",
-      "hero": "/case-studies/common-space-coaster/render-1.jpg",
+      "hero": "/1000070513.jpg",
       "bg": "#C4471D",
       "fg": "#FFF8F2",
+      "accent": "#8A2E0E",
+      "headingCase": "uppercase",
+      "textSize": 100,
       "brief": "<b>The problem.</b> How do you provide Independent Workers the security of knowing that they have a place and availability to work. How do spaces like libraries prepare for the modern age and this influx of freelancers, independent workers in the 21st century<br><br><b>The solution.</b> Common Space is a system, not a single product: the booking app, the QR mat, the floor display, the reception view, and the coaster all run on one live status. The coaster is the piece that lives on the table. Every booking, check-in and countdown appears as light that anyone in the room can read.<br><br>I built the Common Space Coaster, the physical piece of our team's booking system. Over three weeks I took it from a mid-fidelity mockup to a working, press-fit prototype that runs on battery and talks to our app over Bluetooth, in time for the December 9 Showcase.<br><br><b>Team Purple Rain:</b> Isa Pan, Max Davidoff, Maha Rehman, Ahmad Salman.<br><b>My role:</b> Lead product engineer for the coaster: CAD, printing, electronics, firmware link, renders, exploded view; led stakeholder interviews and synthesis",
       "tools": [
         "SolidWorks CAD",
@@ -15,7 +18,6 @@
         "3D printing (PLA and PETG)",
         "Seeed Studio XIAO ESP32-C3",
         "WS2812 NeoPixel ring",
-        "Bluetooth Low Energy",
         "NFC",
         "Adafruit Perma-Proto",
         "LiPo 3.7 V, 1100 mAh"
@@ -23,7 +25,7 @@
       "extra": [
         {
           "title": "KeyShot renderings",
-          "size": "medium",
+          "text": "<b>Three-quarter view:</b> the lid floats over a clear band of light.<br><b>Eye level:</b> the band wraps the full 360°, so it reads from any seat.<br><b>From above:</b> nothing on the lid but one white tap target, raised so you can find it by feel.",
           "images": [
             "/case-studies/common-space-coaster/render-1.jpg",
             "/case-studies/common-space-coaster/render-2.jpg",
@@ -32,27 +34,20 @@
             "/case-studies/common-space-coaster/render-4.jpg",
             "/case-studies/common-space-coaster/render-6.jpg"
           ],
-          "text": "<b>Three-quarter view:</b> the lid floats over a clear band of light.<br><b>Eye level:</b> the band wraps the full 360°, so it reads from any seat.<br><b>From above:</b> nothing on the lid but one white tap target, raised so you can find it by feel.",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "size": "medium",
+          "layout": "stack"
         },
         {
           "title": "Team research and VOA",
-          "size": "large",
+          "text": "From September to mid-November, Team Purple Rain worked together to go from a broad topic to a concept we had actually validated.<br><br>Our value opportunity analysis (VOA, September 27) started from one opportunity statement: independent workers who work outside the home cannot reliably find a place that stays open and supports their needs, so their workdays get cut short or pushed back into isolation at home. We ranked every attribute by one question: would a shortfall make a worker leave early, not come back, or never choose the space? Six attributes came out high priority, and the coaster addresses all six.<br><br><b>Enabling (Core technology):</b> The Qi coil keeps a phone charged through the session, and live status shows which tables are free before you arrive<br><b>Reliable (Core technology):</b> One live status drives the coaster, app, mat and floor display, so a booking shown is a booking held; staff see every battery level<br><b>Ease of use (Interaction):</b> Know before leaving home that a table is free, then check in with one tap: no scouting for a seat<br><b>Comfort (Interaction):</b> The light makes clear how long you can stay, so nobody wonders whether they are welcome or about to be rushed out<br><b>Feel of independence (Emotion):</b> Book on your own schedule; time shows as a muted colour change, not a timer imposed on you<br><b>Sense of security (Emotion):</b> The table stays visibly held while you step away, and the coaster is proof of the booking, with no confrontation needed",
           "images": [
             "/case-studies/common-space-coaster/stakeholder-grid.png"
           ],
-          "text": "From September to mid-November, Team Purple Rain worked together to go from a broad topic to a concept we had actually validated.<br><br>Our value opportunity analysis (VOA, September 27) started from one opportunity statement: independent workers who work outside the home cannot reliably find a place that stays open and supports their needs, so their workdays get cut short or pushed back into isolation at home. We ranked every attribute by one question: would a shortfall make a worker leave early, not come back, or never choose the space? Six attributes came out high priority, and the coaster addresses all six.<br><br><b>Enabling (Core technology):</b> The Qi coil keeps a phone charged through the session, and live status shows which tables are free before you arrive<br><b>Reliable (Core technology):</b> One live status drives the coaster, app, mat and floor display, so a booking shown is a booking held; staff see every battery level<br><b>Ease of use (Interaction):</b> Know before leaving home that a table is free, then check in with one tap: no scouting for a seat<br><b>Comfort (Interaction):</b> The light makes clear how long you can stay, so nobody wonders whether they are welcome or about to be rushed out<br><b>Feel of independence (Emotion):</b> Book on your own schedule; time shows as a muted colour change, not a timer imposed on you<br><b>Sense of security (Emotion):</b> The table stays visibly held while you step away, and the coaster is proof of the booking, with no confrontation needed",
+          "size": "large",
           "captions": [
             "Influence-interest grid from our FigJam board (team, September)."
           ],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Jane's journey",
@@ -63,31 +58,25 @@
             "/case-studies/common-space-coaster/jane-lunch.png",
             "/case-studies/common-space-coaster/jane-pod.png"
           ],
-          "size": "small",
+          "size": "medium",
           "captions": [
             "Used app to book a table",
             "Checked in, started working",
             "Put items in locker and got lunch",
             "Booked a pod for a meeting"
           ],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Team presentations",
-          "size": "small",
+          "text": "We presented the concept twice before the individual projects began, and all four of us built both decks.<br><br><b>1. Common Space: Making Spaces Work for You.</b> This deck split the system into five parts and tied each one to the pain points and quotes we'd heard. Its conclusion was a growth loop: workers find the right space, spaces learn what workers need, spaces adapt, and better spaces get seen, which also opens a consulting opportunity.<br><br><b>2. Common Space: Refined Concept.</b> What do real independent workers and spaces say about Common Space?<br><br><b>What we validated</b><br>Space Providers: Walk-ins get bumped by bookings · Availability is tracked by hand · Can’t confirm who shows up · Patrons already ask for lockers (often!)<br>Independent Workers: Groups struggle to plan ahead in busy areas · Want somewhere safe for their stuff · Physical coasters seem fast + fair · Booking in advance / walk-ins are both desired<br><br><b>What needed work</b><br>Space Providers: Coasters could get stolen · Lost and found is already full · Group size runs on the honor system · New steps can’t burden staff or patrons<br>Independent Workers: Unclear what costs money · Others could hoard tables · No staff at the desk, no check-in · Nobody wants to “step away”",
           "images": [
             "/case-studies/common-space-coaster/team-session-1.jpg",
-            "/case-studies/common-space-coaster/staged-room.jpg",
-            "/case-studies/common-space-coaster/library-whiteboard.jpg"
+            "/case-studies/common-space-coaster/staged-room.jpg"
           ],
-          "text": "We presented the concept twice before the individual projects began, and all four of us built both decks.<br><br><b>1. Common Space: Making Spaces Work for You.</b> This deck split the system into five parts and tied each one to the pain points and quotes we'd heard. Its conclusion was a growth loop: workers find the right space, spaces learn what workers need, spaces adapt, and better spaces get seen, which also opens a consulting opportunity.<br><br><b>2. Common Space: Refined Concept.</b> What do real independent workers and spaces say about Common Space?<br><br><b>What we validated</b><br>Space Providers: Walk-ins get bumped by bookings · Availability is tracked by hand · Can’t confirm who shows up · Patrons already ask for lockers (often!)<br>Independent Workers: Groups struggle to plan ahead in busy areas · Want somewhere safe for their stuff · Physical coasters seem fast + fair · Booking in advance / walk-ins are both desired<br><br><b>What needed work</b><br>Space Providers: Coasters could get stolen · Lost and found is already full · Group size runs on the honor system · New steps can’t burden staff or patrons<br>Independent Workers: Unclear what costs money · Others could hoard tables · No staff at the desk, no check-in · Nobody wants to “step away”",
+          "size": "medium",
           "captions": [
-            "Stakeholder engagement",
-            "",
-            ""
+            "Stakeholder engagement"
           ],
           "quotes": [
             {
@@ -107,21 +96,16 @@
               "who": "Independent Worker"
             }
           ],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "What we heard, what we changed",
-          "text": "",
           "images": [
             "/case-studies/common-space-coaster/ui-space-rules.png",
             "/case-studies/common-space-coaster/ui-free-price.png",
             "/case-studies/common-space-coaster/ui-self-serve.png",
             "/case-studies/common-space-coaster/ui-booked.png",
             "/case-studies/common-space-coaster/ui-live-status.png",
-            "/case-studies/common-space-coaster/locker-sketch.jpg",
-            "/case-studies/common-space-coaster/furniture-before.png",
             "/case-studies/common-space-coaster/furniture-after.jpg"
           ],
           "size": "small",
@@ -129,9 +113,7 @@
             "Pods/call rooms can be booked at the same time · Enforces space rules",
             "Every space shows “Free” or its price. Total shown before booking",
             "Added selfserve option",
-            "",
             "Status is computed live from bookings, so the QR mat, coaster and floor display always agree. Walk-in holds end when the next booking starts.",
-            "",
             "Before",
             "After"
           ],
@@ -145,8 +127,7 @@
               "who": "Independent Worker"
             },
             {
-              "text": "If you see a charge for one thing, a user might assume everything else could be charged too. Some kind of confirmation that it’s free would be good.",
-              "who": ""
+              "text": "If you see a charge for one thing, a user might assume everything else could be charged too. Some kind of confirmation that it’s free would be good."
             },
             {
               "text": "What if there’s not someone at the front desk or they have to step away for something?",
@@ -165,55 +146,39 @@
               "who": "Space Provider"
             },
             {
-              "text": "Lockers come up constantly. People ask where they can store their things, ... we have no lockers. .... How would they lock?",
-              "who": ""
+              "text": "Lockers come up constantly. People ask where they can store their things, ... we have no lockers. .... How would they lock?"
             },
             {
-              "text": "...the furniture is immovable...",
-              "who": ""
+              "text": "...the furniture is immovable..."
             }
           ],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "What we heard",
           "text": "We worked in cycles: iterate, build a prototype, test it with stakeholders, and go again.<br><br><b>Seats are the scarce resource.</b> \"I can spend money on coffee or food… but a seat is very hard to get. I'm always worried about that.\" (remote software contractor, round 2)<br><b>Stepping away is risky.</b> \"Your stuff might get stolen… people might argue about why you're taking that seat even though you're not using it.\" (same participant)<br><b>Fairness needs a limit.</b> A student founder worried that people would leave their things and vanish for hours, and suggested about one hour as a fair away limit.<br><b>Hosts can't see their own space.</b> Walk-ins have set up in an open room, only to be displaced by someone who booked it, \"a number of times.\" Staff copy bookings onto a whiteboard each morning and miss later ones. (Jessica Bayless, librarian)<br><b>Free space goes undiscovered.</b> \"I know there are libraries nearby, but I'm not sure if I need a membership or something.\" (remote software contractor)<br><b>A physical token settles disputes.</b> \"You don't have to beef with someone.\" (round 3 participant, on the coaster)",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Individual project idea",
           "text": "A physical coaster that would be the physical component to our booking UI; it would have LED indicators, show when a space is booked, show when someone is at the space, and also when there are spaces available. It also has onboarding for those who would want to get into the app, as well as wireless charging. These pucks are also space monitors showcasing which spaces are the noisiest and where people tend to be at the most.<br><br>For the next three weeks, I will take the coaster from concept to an assemblable prototype. On December 9th, I will present the 3D-printed coaster, the KeyShot render, an exploded-view drawing of the assembly, and a summary of what I learned from stakeholder feedback and print iterations. The prototype will physically demonstrate the LED status states, and the render will show the full intended function, including onboarding, wireless charging, and the sensing features. I will not build the sensing, charging, or onboarding functions in this timeframe.",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Individual project plan",
           "text": "<b>An assemblable coaster.</b> This is the part I care most about. I want it to stand out and be representative of the goals I have, and I need it to resemble the final product the most at first glance.<br><b>The render.</b> The render carries the features the physical product doesn't, showcasing what is effectively the dream visualization of my project.<br><b>LEDs.</b> Independent workers told us they want something minimal and intuitive, so the status has to read at a glance.<br><br>Print time is effectively my main constraint. A full coaster print takes hours, so I'll print test pieces first, run the full prints overnight, and have the last structural print done by December 5th. December 7 to 9 is for finishing and prep.<br><br><b>Week 1 (Nov 23 to 29): CAD and first prints</b><br><b>Week 2 (Nov 30 to Dec 6): wiring, LEDs, and starting the render</b><br><b>Week 3 (Dec 7 to 9): render, mat, and Showcase prep</b>",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Sketches",
-          "size": "small",
+          "text": "In round 3 I tested three coaster forms and three ways of showing status: a 360° ring, a raised tab and two pegs. The cylinder looked like a battery or a charger. The raised tab looked like a port for plugging something in. The pegs were hard to see. The flat disc felt the most intuitive to scan, and the 360° ring felt \"integrated,\" part of the product rather than an add-on. The final coaster combines the two: a flat puck wrapped in one muted ring of light.",
           "images": [
             "/case-studies/common-space-coaster/lofi-bar.png",
             "/case-studies/common-space-coaster/lofi-puck.png",
             "/case-studies/common-space-coaster/lofi-tile.png",
             "/case-studies/common-space-coaster/sketch-midfi.jpg"
           ],
-          "text": "In round 3 I tested three coaster forms and three ways of showing status: a 360° ring, a raised tab and two pegs. The cylinder looked like a battery or a charger. The raised tab looked like a port for plugging something in. The pegs were hard to see. The flat disc felt the most intuitive to scan, and the 360° ring felt \"integrated,\" part of the product rather than an add-on. The final coaster combines the two: a flat puck wrapped in one muted ring of light.",
+          "size": "small",
           "captions": [
             "Difficult Visiblity: Displayed to much Information",
             "360 Degree LED: Good if using ambient lighting · Wireless Charging: Could Potentially be a valuable check in point",
@@ -234,136 +199,76 @@
               "who": "Post-Prototype Participant"
             }
           ],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Mid-fidelity prototype and co-design",
-          "size": "large",
+          "text": "<b>CAD and first prints (Nov 23–29).</b> A full three-part print. Failures: press fits didn't fit, the printer bed misbehaved, and missing supports collapsed the bottom frame wall. Each failure fed back into the CAD<br><br>Two independent workers critiqued the mid-fidelity mockup: a rectangular, three-piece press-fit body with a translucent PETG light layer, an ESP32 on a breadboard and an NFC tag on top. Their feedback set the final form.<br><br><b>Too small to hold a drink:</b> \"it should be wider if it's going to be used as a coaster\" → A wider body with a raised rim that keeps a cup or phone centred<br><b>Too thick for its footprint; what matters is the ratio of thickness to size</b> → Wider, flatter proportions, and a soldered Perma-Proto board in place of the breadboard to cut height<br><b>A circle \"would feel better in my hands\"; a symmetrical shape beats the rectangle</b> → A round puck<br><b>Smooth and slippery; add texture, a divot or rubber feet</b> → Four feet under the base, and a raised tap disc you can find by feel<br><b>The QR code might be too small to scan</b> → An NFC tag on the lid, with the QR code moved to the mat<br><b>Lay the electronics out side by side rather than stacked</b> → Each component sits in its own pocket in the base shell",
           "images": [
             "/case-studies/common-space-coaster/midfi-prints.jpg"
           ],
-          "text": "<b>CAD and first prints (Nov 23–29).</b> A full three-part print. Failures: press fits didn't fit, the printer bed misbehaved, and missing supports collapsed the bottom frame wall. Each failure fed back into the CAD<br><br>Two independent workers critiqued the mid-fidelity mockup: a rectangular, three-piece press-fit body with a translucent PETG light layer, an ESP32 on a breadboard and an NFC tag on top. Their feedback set the final form.<br><br><b>Too small to hold a drink:</b> \"it should be wider if it's going to be used as a coaster\" → A wider body with a raised rim that keeps a cup or phone centred<br><b>Too thick for its footprint; what matters is the ratio of thickness to size</b> → Wider, flatter proportions, and a soldered Perma-Proto board in place of the breadboard to cut height<br><b>A circle \"would feel better in my hands\"; a symmetrical shape beats the rectangle</b> → A round puck<br><b>Smooth and slippery; add texture, a divot or rubber feet</b> → Four feet under the base, and a raised tap disc you can find by feel<br><b>The QR code might be too small to scan</b> → An NFC tag on the lid, with the QR code moved to the mat<br><b>Lay the electronics out side by side rather than stacked</b> → Each component sits in its own pocket in the base shell",
-          "captions": [],
-          "quotes": [],
-          "layout": "side",
-          "bg": "",
-          "fg": ""
+          "size": "large",
+          "layout": "side"
         },
         {
           "title": "Engineering drawing",
-          "size": "large",
+          "text": "SolidWorks drawing of the final assembly (COASTER).",
           "images": [
             "/case-studies/common-space-coaster/drawing.png"
           ],
-          "text": "SolidWorks drawing of the final assembly (COASTER).",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "size": "large",
+          "layout": "stack"
         },
         {
           "title": "Interactive exploded view",
-          "embed": "/case-studies/common-space-coaster/exploded.html",
           "text": "I built an interactive 3D exploded view as a map of the product. It separates the 9 parts in the Showcase prototype from the 2 parts planned for the production design, and it shows all six light states live on the model.",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "embed": "/case-studies/common-space-coaster/exploded.html",
+          "layout": "stack"
         },
         {
           "title": "Parts",
-          "size": "large",
+          "text": "The parts list comes from the SolidWorks assembly (COASTER.SLDASM). The last two rows are in the production design only.<br><br><b>1. NFC check-in tag</b> (Passive NFC tag): Tap a phone and Common Space opens on this exact table, even before the app is installed<br><b>2. Top shell</b> (Coaster_MF_Top, PLA print): Matte lid with a raised rim that keeps a cup or phone centred; press-fits to the band<br><b>3. Light band</b> (Coaster_MF_LED, translucent diffuser): Blends 16 LEDs into one even 360° glow<br><b>4. NeoPixel ring</b> (WS2812 RGB, 16 pixels): Draws every light state<br><b>5. Microcontroller</b> (Seeed Studio XIAO ESP32-C3): Runs the light patterns and the Bluetooth link to the app<br><b>6. Wiring board</b> (Adafruit Perma-Proto, small): Soldered backbone joining battery, controller and LEDs<br><b>7. Battery</b> (LiPo 3.7 V, 1100 mAh (503450)): Cordless power; the app reads its charge<br><b>8. Base shell</b> (Coaster_MF_Base, PLA print): A pocket for every part; press-fits to the band<br><b>9. Feet</b> (×4): Lift the shell so it sits level and doesn't scratch<br><b>10. Qi charging coil</b> (Copper coil on ferrite shield): Production design: charges the user's phone after check-in<br><b>11. Location tracker</b> (GPS + Bluetooth module, ceramic patch antenna): Production design: reports where the coaster is, so lost ones are found<br><br><b>Built for service.</b> The coaster uses no adhesive and no screws. The top and base shells press-fit onto the light band, and every component sits in its own pocket. A staff member can open it, swap or charge a part, and close it again by hand.",
           "images": [
             "/case-studies/common-space-coaster/exploded-view.png"
           ],
-          "text": "The parts list comes from the SolidWorks assembly (COASTER.SLDASM). The last two rows are in the production design only.<br><br><b>1. NFC check-in tag</b> (Passive NFC tag): Tap a phone and Common Space opens on this exact table, even before the app is installed<br><b>2. Top shell</b> (Coaster_MF_Top, PLA print): Matte lid with a raised rim that keeps a cup or phone centred; press-fits to the band<br><b>3. Light band</b> (Coaster_MF_LED, translucent diffuser): Blends 16 LEDs into one even 360° glow<br><b>4. NeoPixel ring</b> (WS2812 RGB, 16 pixels): Draws every light state<br><b>5. Microcontroller</b> (Seeed Studio XIAO ESP32-C3): Runs the light patterns and the Bluetooth link to the app<br><b>6. Wiring board</b> (Adafruit Perma-Proto, small): Soldered backbone joining battery, controller and LEDs<br><b>7. Battery</b> (LiPo 3.7 V, 1100 mAh (503450)): Cordless power; the app reads its charge<br><b>8. Base shell</b> (Coaster_MF_Base, PLA print): A pocket for every part; press-fits to the band<br><b>9. Feet</b> (×4): Lift the shell so it sits level and doesn't scratch<br><b>10. Qi charging coil</b> (Copper coil on ferrite shield): Production design: charges the user's phone after check-in<br><b>11. Location tracker</b> (GPS + Bluetooth module, ceramic patch antenna): Production design: reports where the coaster is, so lost ones are found<br><br><b>Built for service.</b> The coaster uses no adhesive and no screws. The top and base shells press-fit onto the light band, and every component sits in its own pocket. A staff member can open it, swap or charge a part, and close it again by hand.",
-          "captions": [],
-          "quotes": [],
-          "layout": "side",
-          "bg": "",
-          "fg": ""
+          "size": "large",
+          "layout": "side"
         },
         {
           "title": "The light language",
-          "video": "/case-studies/common-space-coaster/light-states.mp4",
           "text": "There is six states that are prevalent in this coaster design<br><br><b>Available:</b> Solid green. Sit down, or book it<br><b>Booked soon:</b> Yellow fading to red over 2 minutes. Someone is on their way<br><b>Checking in:</b> Purple light spinning around the ring. Your tap registered<br><b>In use:</b> Red, slowly breathing. Occupied, and the seat is held even while you step away<br><b>Ending soon:</b> Three pulses, then a white sweep counting down the last minute. Time to wrap up or extend<br><b>Ended:</b> White, slowly breathing. Session over; the table resets<br><br>A booking made in the app changes the table's status. The controller app sends that state to the coaster over Bluetooth Low Energy, and the ESP32-C3 plays the matching light pattern on the ring. Tapping the NFC tag starts check-in, which shows as the purple spin.",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "video": "/case-studies/common-space-coaster/light-states.mp4",
+          "layout": "stack"
         },
         {
           "title": "Coaster UI",
-          "embed": "/case-studies/common-space-coaster/coaster-ui.html",
+          "text": "<b>Controller app:</b> Booking and Reception views that drive the coaster over Bluetooth, with a simulate-time mode that plays a full day in minutes<br><br>The controller app runs these patterns from the same code as the coaster firmware. A simulated time mode plays a whole library day in minutes, which we used in testing and demos. The front desk's reception view shows every table, plus each coaster's battery, from the same status.",
           "size": "default",
-          "images": [],
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": "",
-          "text": "<b>Controller app:</b> Booking and Reception views that drive the coaster over Bluetooth, with a simulate-time mode that plays a full day in minutes<br><br>The controller app runs these patterns from the same code as the coaster firmware. A simulated time mode plays a whole library day in minutes, which we used in testing and demos. The front desk's reception view shows every table, plus each coaster's battery, from the same status."
+          "embed": "/case-studies/common-space-coaster/coaster-ui.html",
+          "layout": "stack"
         },
         {
           "title": "Final prototype",
-          "size": "medium",
+          "text": "The Showcase prototype is a cordless, press-fit coaster that comes apart and goes back together without tools. I took it from the team's mid-fidelity mockup to a working build: SolidWorks CAD, 3D printing, NeoPixel lighting, Bluetooth control, KeyShot renders and an interactive exploded view.",
           "images": [
             "/case-studies/common-space-coaster/prototype-green.jpg",
             "/case-studies/common-space-coaster/demo-poster.jpg"
           ],
+          "size": "medium",
           "video": "/case-studies/common-space-coaster/demo.mp4",
-          "text": "The Showcase prototype is a cordless, press-fit coaster that comes apart and goes back together without tools. I took it from the team's mid-fidelity mockup to a working build: SolidWorks CAD, 3D printing, NeoPixel lighting, Bluetooth control, KeyShot renders and an interactive exploded view.",
-          "captions": [],
-          "quotes": [],
-          "layout": "side",
-          "bg": "",
-          "fg": ""
+          "layout": "side"
         },
         {
           "title": "Testing",
           "text": "I tested the coaster at three levels: does it go together, does it work, and do people want it? All three passed for the Showcase scope.<br><br><b>Mechanical.</b> Repeated open-and-close cycles to confirm the coaster assembles and comes apart by hand, with no adhesive.<br><b>Functional.</b> All six light states verified on the hardware, including the colour transitions (yellow to red, the white countdown sweep).<br><b>With stakeholders.</b> On the finished coaster, a glance test with 6 people met the 80% target for reading its state at a glance.",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         },
         {
           "title": "Reflection",
           "text": "I met eight of the nine Exceptional criteria, and three of them went beyond the bar: six light states instead of three, an interactive 3D map on top of the renders, and six design changes traced to stakeholders. The ninth, the mat, I dropped on stakeholder advice.<br><br>The biggest lesson for me was patience before building. I used to jump straight to a solution. Holding back until three rounds of research were in is why the coaster solves real problems. What I first had in mind looks nothing like what I ended up with, and I think I'm better for it.",
-          "captions": [],
-          "quotes": [],
-          "layout": "stack",
-          "bg": "",
-          "fg": ""
+          "layout": "stack"
         }
-      ],
-      "sk": {
-        "text": null,
-        "images": []
-      },
-      "ide": {
-        "text": null,
-        "images": []
-      },
-      "cad": {
-        "text": null,
-        "images": []
-      },
-      "fin": {
-        "text": null,
-        "images": []
-      },
-      "accent": "#8A2E0E",
-      "headingFont": "",
-      "bodyFont": "",
-      "headingCase": "uppercase",
-      "textSize": 100
+      ]
     },
     {
       "id": "rr",
@@ -1108,6 +1013,12 @@
       ]
     }
   ],
+  "palette": {
+    "bat_wing": "#7E7B63",
+    "espresso_martini": "#86440B",
+    "cane_sugar": "#E8B985",
+    "secret_passage": "#302910"
+  },
   "sectionTitles": {
     "brief": "Project brief",
     "tools": "Tools used",
@@ -1118,11 +1029,5 @@
     "fin": "Final project",
     "vid": "Video",
     "docs": "Documents"
-  },
-  "palette": {
-    "bat_wing": "#7E7B63",
-    "espresso_martini": "#86440B",
-    "cane_sugar": "#E8B985",
-    "secret_passage": "#302910"
   }
 }
