@@ -185,8 +185,7 @@
         },
         {
           "title": "The light language",
-          "text": "There is six states that are prevalent in this coaster design<br><br><b>Available:</b> Solid green. Sit down, or book it<br><b>Booked soon:</b> Yellow fading to red over 2 minutes. Someone is on their way<br><b>Checking in:</b> Purple light spinning around the ring. Your tap registered<br><b>In use:</b> Red, slowly breathing. Occupied, and the seat is held even while you step away<br><b>Ending soon:</b> Three pulses, then a white sweep counting down the last minute. Time to wrap up or extend<br><b>Ended:</b> White, slowly breathing. Session over; the table resets<br><br>A booking made in the app changes the table's status. The controller app sends that state to the coaster over Bluetooth Low Energy, and the ESP32-C3 plays the matching light pattern on the ring. Tapping the NFC tag starts check-in, which shows as the purple spin.",
-          "video": "/case-studies/common-space-coaster/light-states.mp4",
+          "text": "There is six states that are prevalent in this coaster design<br><br><b>Available:</b> Solid green. Sit down, or book it<br><b>Booked soon:</b> Yellow fading to red over 2 minutes. Someone is on their way<br><b>Checking in:</b> Purple light spinning around the ring. Your tap registered<br><b>In use:</b> Red, slowly breathing. Occupied, and the seat is held even while you step away<br><b>Ending soon:</b> Three pulses, then a white sweep counting down the last minute. Time to wrap up or extend<br><b>Ended:</b> White, slowly breathing. Session over; the table resets<br><br>A booking made in the app changes the table's status. The controller app sends that state to the coaster over Bluetooth Low Energy, and the ESP32-C3 plays the matching light pattern on the ring. Tapping the NFC tag starts check-in.",
           "layout": "stack"
         },
         {
